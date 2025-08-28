@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haniya Makeup and Gift Shop - Sales Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="shop-info">
+                <h1>Haniya Makeup and Gift Shop</h1>
+                <p>Rahooja Shopping Center, Pir Jo Goth</p>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('add-sales')">Add Daily Sales</button>
+            <button class="tab-btn" onclick="showTab('reports')">Reports</button>
+        </nav>
+
+        <!-- Add Sales Tab -->
+        <div id="add-sales" class="tab-content active">
+            <div class="form-container">
+                <h2>Daily Sales Entry</h2>
+                <form id="sales-form">
+                    <div class="form-group">
+                        <label for="product-name">📦 Item Name (Saman Ka Naam):</label>
+                        <input type="text" id="product-name" name="productName" placeholder="Enter product name" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group half-width">
+                            <label for="quantity">🔢 Quantity (Miqdar):</label>
+                            <input type="number" id="quantity" name="quantity" min="1" placeholder="1" required>
+                        </div>
+                        
+                        <div class="form-group half-width">
+                            <label for="price">💰 Item Price (Qeemat):</label>
+                            <input type="number" id="price" name="price" min="0" step="0.01" placeholder="0.00" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="budget">💵 Budget (Bachat Ke Liye) - Optional:</label>
+                        <input type="number" id="budget" step="0.01" min="0" placeholder="Enter your budget amount">
+                    </div>
+                    
+                    <div class="calculation-display">
+                        <div class="calc-item">
+                            <span>💵 Total Price (Kul Qeemat):</span>
+                            <span id="total-price">Rs. 0.00</span>
+                        </div>
+                        <div class="calc-item savings-highlight">
+                            <span>💰 Savings (Bachat):</span>
+                            <span id="savings-amount">Rs. 0.00</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Add to Google Sheet</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports" class="tab-content">
+            <div class="reports-container">
+                <h2>Sales Reports</h2>
+                
+                <div class="report-controls">
+                    <button onclick="loadReports()" class="btn-secondary">Refresh Data</button>
+                    <button onclick="downloadPDF()" class="btn-primary">Download PDF Report</button>
+                </div>
+
+                <!-- Weekly Summary -->
+                <div class="summary-section">
+                    <h3>Weekly Summary</h3>
+                    <div class="summary-cards">
+                        <div class="summary-card">
+                            <h4>Total Products Sold</h4>
+                            <span id="weekly-products">0</span>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Total Amount</h4>
+                            <span id="weekly-amount">Rs. 0.00</span>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Weekly Budget</h4>
+                            <span id="weekly-budget">Rs. 0.00</span>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Weekly Savings</h4>
+                            <span id="weekly-savings">Rs. 0.00</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Monthly Summary -->
+                <div class="summary-section">
+                    <h3>Monthly Summary</h3>
+                    <div class="summary-cards">
+                        <div class="summary-card">
+                            <h4>Total Products Sold</h4>
+                            <span id="monthly-products">0</span>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Total Amount</h4>
+                            <span id="monthly-amount">Rs. 0.00</span>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Monthly Budget</h4>
+                            <span id="monthly-budget">Rs. 0.00</span>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Monthly Savings</h4>
+                            <span id="monthly-savings">Rs. 0.00</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Recent Sales Table -->
+                <div class="table-section">
+                    <h3>Recent Sales</h3>
+                    <div class="table-container">
+                        <table id="sales-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                    <th>Budget</th>
+                                    <th>Savings</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sales-tbody">
+                                <!-- Data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+
+        <!-- Success/Error Messages -->
+        <div id="message" class="message hidden"></div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
